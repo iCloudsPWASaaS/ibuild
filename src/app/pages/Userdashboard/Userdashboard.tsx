@@ -237,14 +237,14 @@ export function UserDashboard() {
                                                     </div>
                                                 </div>
                                                 <div className="grid grid-cols-4 gap-2 md:flex md:items-center md:gap-2">
-                                                    <Badge variant={checkWebsiteStatus(website.status) ? "default" : "secondary"} className="uppercase">{checkWebsiteStatus(website.status) ? "Generated" : "Draft"}</Badge>
+                                                    {/* <Badge variant={checkWebsiteStatus(website.status) ? "default" : "secondary"} className="uppercase">{checkWebsiteStatus(website.status) ? "Generated" : "Draft"}</Badge> */}
 
                                                     <Button size="sm" className="gradient-primary col-span-4" onClick={() => checkWebsiteStatus(website.status) ? window.open(baseurl + "/" + APIURL.PREVIEW_PATH + "/" + website._id, '_blank') : window.location.assign(`/webpreviewextra/${website._id}`)}> {/* extra */}
                                                         {checkWebsiteStatus(website.status) ? <> <Eye className="w-4 h-4 mr-1" /> Preview</> : <> <Edit className="w-4 h-4 mr-1" /> Edit</>}
                                                     </Button>
-                                                    <Button size="sm" variant="outline" onClick={() => website.zipUrl !== "" && window.open(`${baseurl}${website.zipUrl}`, '_blank')} disabled={!checkWebsiteStatus(website.status)}>
+                                                    {/* <Button size="sm" variant="outline" onClick={() => website.zipUrl !== "" && window.open(`${baseurl}${website.zipUrl}`, '_blank')} disabled={!checkWebsiteStatus(website.status)}>
                                                         <Download className="w-4 h-4" />
-                                                    </Button>
+                                                    </Button> */}
                                                     <Button size="sm" variant="outline" className="text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950/40" onClick={() => handleDeleteProject(website)} disabled={isDeleting} title="Delete project">
                                                         <Trash2 className="w-4 h-4" />
                                                     </Button>
