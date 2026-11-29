@@ -566,7 +566,7 @@ export function WebPreviewExtra() {
                             )}
                         </section>
 
-                        <section className="space-y-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                        <section className="hidden space-y-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
                             <div className="flex items-center gap-2">
                                 <Rocket className="w-4 h-4 text-primary shrink-0" />
                                 <h2 className="font-bold text-black text-sm">Instruction</h2>
@@ -620,15 +620,14 @@ export function WebPreviewExtra() {
                             <section className="rounded-xl border border-gray-200 bg-white shadow-sm">
                                 <div className="flex items-center gap-2 px-4 py-3 border-b">
                                     <Settings2 className="w-4 h-4 text-primary" />
-                                    <span className="font-bold text-black text-sm">Edit project files</span>
+                                    <span className="font-bold text-black text-sm">Customize your agent</span>
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-1 px-3 pt-2">
                                         {([
-                                            { id: "env", label: ".env" },
-                                            { id: "agents", label: "AGENTS.md" },
-                                            { id: "opencode", label: "opencode.json" },
-                                            { id: "howto", label: "Instruction" },
+                                            { id: "env", label: "Your keys" },
+                                            { id: "agents", label: "Agent behaviour" },
+                                            { id: "howto", label: "How to use?" },
                                         ] as { id: EditorTab; label: string }[]).map((t) => (
                                             <button
                                                 key={t.id}
@@ -655,9 +654,7 @@ export function WebPreviewExtra() {
                                                         ? "These values are written to the project's .env on the next download."
                                                         : activeTab === "agents"
                                                             ? "Instructions the opencode agent follows. Leave blank to use the default."
-                                                            : activeTab === "opencode"
-                                                                ? "The opencode.json for this project (must be valid JSON). Leave blank to use the default."
-                                                                : "Plain text shown to clients as the Instruction. One step per line."}
+                                                            : "Plain text shown to clients as How to use?. One step per line."}
                                                 </p>
 
                                                 {activeTab === "env" && (
@@ -703,16 +700,6 @@ export function WebPreviewExtra() {
                                                     <textarea
                                                         value={agentsMd}
                                                         onChange={(e) => { setAgentsMd(e.target.value); setFilesSaved(false); }}
-                                                        rows={12}
-                                                        spellCheck={false}
-                                                        className="w-full rounded border border-gray-300 px-2 py-1 text-xs font-mono focus:outline-none focus:border-primary"
-                                                    />
-                                                )}
-
-                                                {activeTab === "opencode" && (
-                                                    <textarea
-                                                        value={opencodeJson}
-                                                        onChange={(e) => { setOpencodeJson(e.target.value); setFilesSaved(false); }}
                                                         rows={12}
                                                         spellCheck={false}
                                                         className="w-full rounded border border-gray-300 px-2 py-1 text-xs font-mono focus:outline-none focus:border-primary"
