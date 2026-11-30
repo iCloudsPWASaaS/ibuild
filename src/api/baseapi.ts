@@ -175,6 +175,11 @@ export const getwebsitetypes = async () => {
     return res?.data?.data
 }
 
+export const getagenttypes = async () => {
+    const res = await api.get(APIURL.GET_AGENT_TYPES)
+    return res?.data?.data
+}
+
 export const getseodata = async () => {
     const res = await api.get(APIURL.GET_SEO)
     return res?.data?.data

@@ -1,39 +1,11 @@
-import { useState, useRef, useEffect, type FormEvent } from "react";
+import { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Facebook, Instagram, Linkedin, ArrowRight } from "lucide-react";
-import { FaYoutube } from "react-icons/fa";
 import { useGeneraldata } from "../../hooks/useGeneral";
-import { useNewsletter } from "../../hooks/useNewsletter";
-import { toast } from "react-toastify";
 import { BLOG_ROUTE, CONTACT_US_ROUTE, HOME_ROUTE, HOW_IT_WORK_ROUTE, LOGIN_ROUTE, PRICING_ROUTE, PRIVACY_POLICY_ROUTE, REGISTER_ROUTE, SECURITY_POLICY_ROUTE, TERMS_OF_SERVICE_ROUTE, WEBSITE_TYPE_ROUTE,PORTFOLIO_ROUTE } from "../../helper/routes";
-import { validateEmail } from "../../helper/function";
 
 export function Footer({ brandName }: { brandName?: string }) {
     const { data } = useGeneraldata()
     const displayBrandName = brandName || data?.companyname || "IClouds AI"
-
-    const [email, setEmail] = useState("")
-    const { mutate } = useNewsletter()
-    const haldlesubmit = (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
-
-    if (!validateEmail(email)) {
-      toast.error("Please enter a valid email")
-    } else {
-        const payload = {
-            email: email
-        }
-        mutate(payload, {
-            onSuccess: (data) => {
-                toast.success(data?.message || "Subscribed successfully!")
-                setEmail("")
-            },
-            onError: (error) => {
-                toast.error(error?.message || "Subscribed Failed!")
-            }
-        })
-    }
-    }
 
   const containerRef = useRef<HTMLIFrameElement | null>(null);
   const textRef = useRef<SVGTextElement | null>(null);
@@ -117,7 +89,7 @@ export function Footer({ brandName }: { brandName?: string }) {
                     </div>
                 </div>
 
-                <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6 border-b border-black/5 pb-5">
+                {/* <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6 border-b border-black/5 pb-5">
                     <h3 className="text-lg font-bold text-[var(--footer-text)] tracking-tight">
                         Get the latest updates from {displayBrandName}
                     </h3>
@@ -166,7 +138,7 @@ export function Footer({ brandName }: { brandName?: string }) {
                             )}
                         </div>
                     </div>
-                </div>
+                </div> */} {/* extra */}
 
                 <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-4 pt-4 text-[var(--footer-text-muted)] text-sm pb-1">
                  

@@ -28,6 +28,7 @@ const APIURL = {
     GET_STATE: 'states',
     GET_PAYMENT_GATEWAYS: 'paymentgateways',
     GET_WEBSITE_TYPES: 'websitetype',
+    GET_AGENT_TYPES: 'getagenttypes',
     GET_SEO: 'Seo',
     GET_PAGE_DETAILS: 'getpagedetails',
     GET_WEB_HISTORY: 'getuserwebhistory',

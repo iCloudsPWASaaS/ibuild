@@ -8,7 +8,6 @@ import {
     Check,
     CheckCircle2,
     CreditCard,
-    Download,
     FileText,
     Globe,
     Layers,
@@ -36,10 +35,12 @@ import {
     Footer,
     Header,
     PricingSection,
-    SectionButton,
 } from "../../../components/index";
+import ICloudsBannerHero from "../../../components/sections/ICloudsBannerHero";
 import Seo from "../../../components/seo/Seo";
 import DynamicIcon from "../../../components/ui/icon";
+import { getBannerAgentTypes } from "../../../helper/bannerHelper";
+import { useAgentTypes } from "../../../hooks/useAgentTypes";
 import { useBlogs } from "../../../hooks/useBlog";
 import { useWebsitetype } from "../../../hooks/useWebsitetype";
 import { CONTACT_US_ROUTE, HOME_ROUTE, WEBSITE_TYPE_ROUTE } from "../../../helper/routes";
@@ -58,12 +59,6 @@ type Feature = {
     title: string;
     description: string;
     tone: string;
-};
-
-type UseCase = {
-    icon: LucideIcon;
-    title: string;
-    description: string;
 };
 
 type WebsiteTypeItem = {
@@ -128,13 +123,6 @@ function Reveal({ children, delay = 0, className = "" }: RevealProps) {
     );
 }
 
-const heroProof: { value: string; label: string; icon: LucideIcon }[] = [
-    { value: "14", label: "types of AI services", icon: Layers },
-    { value: "56", label: "AI helpers ready", icon: Bot },
-    { value: "Plain English", label: "no tech setup", icon: MessageSquare },
-    { value: "You decide", label: "before AI acts", icon: ShieldCheck },
-];
-
 const features: Feature[] = [
     {
         icon: Layers,
@@ -189,18 +177,6 @@ const workflowSteps = [
     },
 ];
 
-const useCases: UseCase[] = [
-    { icon: CalendarDays, title: "Booking & scheduling", description: "Handle enquiries, appointments and reminders without the back and forth." },
-    { icon: MessageSquare, title: "Messages & email", description: "Draft replies, sort inbox items and keep conversations moving." },
-    { icon: FileText, title: "Notes & documents", description: "Find, summarise and tidy up the information you already have." },
-    { icon: Globe, title: "Travel & local plans", description: "Compare places, plan routes and make plans around the weather." },
-    { icon: CreditCard, title: "Money & admin", description: "Track receipts, invoices and subscriptions before anything is paid." },
-    { icon: Bot, title: "Everyday help", description: "Practical help for home, family, health routines and small tasks." },
-];
-
-const ANDROID_APP_URL =
-    "https://drive.google.com/file/d/1wAykJnqJJTb08LdhFyJjDCHixfk0XgFP/view?usp=sharing";
-
 const remoteFeatures: Feature[] = [
     {
         icon: Monitor,
@@ -227,117 +203,6 @@ const remoteFeatures: Feature[] = [
         tone: "bg-rose-500/15 text-rose-300",
     },
 ];
-
-function Hero() {
-    const scrollToWorkflow = () => {
-        document.getElementById("workflow")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-
-    return (
-        <section className="relative overflow-hidden border-b border-border/70 bg-background pb-20 pt-24 md:pb-24 md:pt-28">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-                <div className="absolute -top-40 left-1/2 h-[440px] w-[440px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
-                <div className="absolute -right-24 top-24 h-72 w-72 rounded-full bg-emerald-300/25 blur-3xl" />
-                <div
-                    className="absolute inset-x-0 top-0 h-80 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent)]"
-                    style={{
-                        backgroundImage:
-                            "linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px)",
-                        backgroundSize: "48px 48px",
-                    }}
-                />
-            </div>
-
-            <div className="container mx-auto max-w-5xl px-4 text-center">
-                <Reveal delay={0.06}>
-                    <h1 className="agi-display mt-7 text-5xl font-bold text-foreground sm:text-6xl lg:text-7xl">
-                        Tell AI what you need.{" "}
-                        <span className="agi-accent-text">We&apos;ll get it done.</span>
-                    </h1>
-                </Reveal>
-                <Reveal delay={0.12}>
-                    <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                        Choose a service, describe your task in plain English, and IClouds AI puts the right helpers,
-                        steps and reminders in place. No technical setup.
-                    </p>
-                </Reveal>
-                <Reveal delay={0.18}>
-                    <div className="mt-9 flex flex-wrap justify-center gap-3">
-                        <Button path={WEBSITE_TYPE_ROUTE} size="lg" arrow={true} className="agi-cta agi-cta-primary">
-                            Choose an AI service
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="lg"
-                            onClick={scrollToWorkflow}
-                            className="agi-cta agi-cta-secondary"
-                        >
-                            See how it works
-                        </Button>
-                        <SectionButton
-                            href={ANDROID_APP_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            size="lg"
-                            className="agi-cta agi-cta-primary"
-                        >
-                            <Smartphone className="h-4 w-4" />
-                            Download Android App
-                        </SectionButton>
-                        <SectionButton
-                            href="https://drive.google.com/file/d/1TSjKYuTNWRa8ojdhVzPioQVPbJ05B9JF/view?usp=sharing"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            variant="outline"
-                            size="lg"
-                            className="agi-cta agi-cta-secondary"
-                        >
-                            <Download className="h-4 w-4" />
-                            Download Windows App
-                        </SectionButton>
-                    </div>
-                </Reveal>
-                <Reveal delay={0.21}>
-                    <p className="mx-auto mt-4 max-w-3xl text-center text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                        Deploy the Windows app on your workstation or home-office PC. Use the Android app as the secure remote
-                        console to monitor, control and approve work from anywhere via web/cloud.
-                    </p>
-                </Reveal>
-                <Reveal delay={0.24}>
-                    <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground">
-                        <span className="inline-flex items-center gap-1.5">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                            No setup calls
-                        </span>
-                        <span className="inline-flex items-center gap-1.5">
-                            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                            Nothing runs without your approval
-                        </span>
-                    </div>
-                </Reveal>
-                <Reveal delay={0.3}>
-                    <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-3 border-t border-border pt-8 sm:gap-4 lg:grid-cols-4">
-                        {heroProof.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                                <div
-                                    key={item.label}
-                                    className="group rounded-2xl border border-transparent px-3 py-4 transition duration-300 hover:border-border hover:bg-card hover:shadow-sm"
-                                >
-                                    <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl bg-primary/5 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
-                                        <Icon className="h-4 w-4" />
-                                    </span>
-                                    <p className="mt-3 text-xl font-bold text-foreground sm:text-2xl">{item.value}</p>
-                                    <p className="mt-1 text-xs text-muted-foreground">{item.label}</p>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </Reveal>
-            </div>
-        </section>
-    );
-}
 
 function PlatformSection() {
     return (
@@ -443,23 +308,6 @@ function RemoteControlSection() {
                             })}
                         </div>
 
-                        <Reveal delay={0.3}>
-                            <div className="mt-9 flex flex-wrap items-center gap-3">
-                                <SectionButton
-                                    href={ANDROID_APP_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    size="lg"
-                                    className="agi-cta agi-cta-primary"
-                                >
-                                    <Smartphone className="h-4 w-4" />
-                                    Download Android App
-                                </SectionButton>
-                                <span className="text-xs text-slate-300/70">
-                                    Requires the Windows app on your workstation
-                                </span>
-                            </div>
-                        </Reveal>
                     </div>
 
                     <Reveal delay={0.2}>
@@ -568,57 +416,6 @@ function WorkflowSection() {
                         </div>
                     </Reveal>
                 </div>
-            </div>
-        </section>
-    );
-}
-
-function UseCasesSection() {
-    return (
-        <section className="py-24">
-            <div className="container mx-auto max-w-7xl px-4">
-                <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                    <div className="max-w-2xl">
-                        <Reveal delay={0.06}>
-                            <h2 className="agi-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                                Everyday jobs AI can <span className="agi-accent-text">handle.</span>
-                            </h2>
-                        </Reveal>
-                    </div>
-                    <Reveal delay={0.12}>
-                        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                            Pick one of these services or search the full list. Each one turns a normal request into a clear,
-                            manageable plan.
-                        </p>
-                    </Reveal>
-                </div>
-
-                <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {useCases.map((useCase, index) => {
-                        const Icon = useCase.icon;
-                        return (
-                            <Reveal key={useCase.title} delay={index * 0.04}>
-                                <div className="group flex h-full items-start gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm transition hover:border-primary/30 hover:shadow-lg">
-                                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/5 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
-                                        <Icon className="h-5 w-5" />
-                                    </span>
-                                    <div>
-                                        <h3 className="font-bold text-foreground">{useCase.title}</h3>
-                                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{useCase.description}</p>
-                                    </div>
-                                </div>
-                            </Reveal>
-                        );
-                    })}
-                </div>
-
-                <Reveal delay={0.2}>
-                    <div className="mt-12 text-center">
-                        <Button path={WEBSITE_TYPE_ROUTE} variant="outline" size="lg" arrow={true} className="agi-cta agi-cta-secondary">
-                            Explore all AI services
-                        </Button>
-                    </div>
-                </Reveal>
             </div>
         </section>
     );
@@ -862,8 +659,15 @@ function BusinessTypesSection({ items }: { items: WebsiteTypeItem[] }) {
 export function LandingPage() {
     const { data: blogData } = useBlogs();
     const { data: websiteTypes } = useWebsitetype();
+    const { data: agentTypeData } = useAgentTypes();
     const posts = blogData?.posts || [];
     const subdomain = getSubdomain();
+    const agentTypes = useMemo(() => {
+        if (Array.isArray(agentTypeData) && agentTypeData.length > 0) {
+            return getBannerAgentTypes(agentTypeData);
+        }
+        return getBannerAgentTypes((websiteTypes as WebsiteTypeItem[]) || []);
+    }, [agentTypeData, websiteTypes]);
 
     if (subdomain === "ipro") {
         return <PropertyPage />;
@@ -887,11 +691,10 @@ export function LandingPage() {
             />
             <Header brandName="IClouds AI" />
             <main>
-                <Hero />
+                <ICloudsBannerHero agentTypes={agentTypes} />
                 <PlatformSection />
                 <RemoteControlSection />
                 <WorkflowSection />
-                <UseCasesSection />
                 <BusinessTypesSection items={(websiteTypes as WebsiteTypeItem[]) || []} />
                 <ConfidenceStrip />
                 <PricingSection />

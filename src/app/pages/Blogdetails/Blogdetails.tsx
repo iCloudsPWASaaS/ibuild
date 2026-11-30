@@ -13,15 +13,8 @@ export function BlogDetailPage() {
     const { id } = useParams();
     const { data } = useBlogdetails(id);
 
-    const [relatedLoaded, setRelatedLoaded] = useState<{ [key: number]: boolean }>({});
-
-    const [shareUrl, setShareUrl] = useState("");
-
-    useEffect(() => {
-        if (typeof window !== "undefined") {
-            setShareUrl(window.location.href);
-        }
-    }, []);
+    const [relatedLoaded, setRelatedLoaded] = useState<Record<string, boolean>>({});
+    const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
     const shareOnFacebook = () => {
         window.open(
@@ -49,16 +42,15 @@ export function BlogDetailPage() {
 
 
     useEffect(() => {
-        setRelatedLoaded({});
         window.scrollTo(0, 0);
     }, [id]);
 
-    const handleRelatedLoad = (index: number) => {
-        setRelatedLoaded((prev) => ({ ...prev, [index]: true }));
+    const handleRelatedLoad = (key: string) => {
+        setRelatedLoaded((prev) => ({ ...prev, [key]: true }));
     };
 
     return (
-        <div className="min-h-screen">
+        <div className="agi-theme min-h-screen bg-background text-foreground">
             <Seo
                 title={data?.blogdetails?.title}
                 description={
@@ -69,7 +61,8 @@ export function BlogDetailPage() {
                 image={`${baseurl}${data?.blogdetails?.image}`}
                 url={BLOG_DETAILS_ROUTE}
             />
-            <Header isWhite={true} />
+            <Header brandName="IClouds AI" />
+            <main>
             <SectionHeader variant="hero" badge={data?.badge} title={data?.title} description={data?.description} />
 
             <article className="container mx-auto px-4 max-w-4xl mt-10">
@@ -135,8 +128,8 @@ export function BlogDetailPage() {
                         <h2 className="text-3xl font-bold mb-8 text-black dark:text-white">Related Articles</h2>
 
                         <div className="grid md:grid-cols-3 gap-8">
-                            {data?.blogdetails?.relatedPosts?.map((post: any, index: number) => (
-                                <a href={'/blogdetails/' + post.id}>
+                            {data?.blogdetails?.relatedPosts?.map((post: { id: string | number; image?: string; title?: string; category?: string }, index: number) => (
+                                <a key={post.id} href={'/blogdetails/' + post.id}>
                                     <motion.div
                                         key={post.id}
                                         initial={{ opacity: 0, y: 20 }}
@@ -146,14 +139,14 @@ export function BlogDetailPage() {
                                         className="bg-white dark:bg-zinc-900 rounded-xl overflow-hidden shadow-lg border dark:border-zinc-800 cursor-pointer hover:shadow-xl transition-all group"
                                     >
                                         <div className="relative  overflow-hidden bg-gray-100 dark:bg-zinc-800">
-                                            {!relatedLoaded[index] && (
+                                            {!relatedLoaded[`${id}-${index}`] && (
                                                 <div className="absolute inset-0 z-10 bg-gray-200 dark:bg-zinc-800 animate-pulse" />
                                             )}
                                             <img
                                                 src={`${baseurl}${post.image}`}
                                                 alt={post.title}
-                                                onLoad={() => handleRelatedLoad(index)}
-                                                className={`w-full  group-hover:scale-105 transition-all duration-500 ${relatedLoaded[index] ? "opacity-100" : "opacity-0"}`}
+                                                onLoad={() => handleRelatedLoad(`${id}-${index}`)}
+                                                className={`w-full  group-hover:scale-105 transition-all duration-500 ${relatedLoaded[`${id}-${index}`] ? "opacity-100" : "opacity-0"}`}
                                             />
                                         </div>
 
@@ -173,7 +166,8 @@ export function BlogDetailPage() {
                 </section>
             )}
             <CTASection />
-            <Footer />
+            </main>
+            <Footer brandName="IClouds AI" />
         </div>
     );
 }

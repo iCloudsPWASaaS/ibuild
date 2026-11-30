@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { Mail, Phone, MapPin, Send, Clock, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 import { Button, Input, Label, Textarea, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Header, Footer, CTASection, SectionHeader } from "../../../components/index";
@@ -48,7 +48,7 @@ export function ContactPage() {
   });
 
   
-  const handlechange = (e:any) => {
+  const handlechange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormdata((pre) => ({ ...pre, [e.target.id]: e.target.value }));
         const field = e?.target?.id as FormFields;
     if (errors[field]) {
@@ -107,7 +107,7 @@ export function ContactPage() {
     return isValid;
   };
 
-  const handleSubmit = (e:any) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (validateForm()) {
@@ -177,20 +177,21 @@ export function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="agi-theme min-h-screen bg-background text-foreground">
       <Seo url={CONTACT_US_ROUTE} page="contact" />
-      <Header isWhite={true} loading={isLoading} />
-      <SectionHeader
-        badge={data?.badge || "Contact us"}
-        title={data?.title || "Get in Touch"}
-        description={data?.description || "we are here to help you!"}
-        variant="hero"
-      />
+      <Header brandName="IClouds AI" loading={isLoading} />
+      <main>
+        <SectionHeader
+          badge={data?.badge || "Contact us"}
+          title={data?.title || "Get in Touch"}
+          description={data?.description || "we are here to help you!"}
+          variant="hero"
+        />
 
       <section className="pt-12 md:py-12">
         <div className="container px-4 mx-auto max-w-6xl">
           <div className="grid md:grid-cols-4 gap-6 mb-16">
-            {contactCards.map((contact:any, index) => (
+            {contactCards.map((contact, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
@@ -219,12 +220,6 @@ export function ContactPage() {
                 ) : (
                   <p className="text-black font-medium mb-1">
                     {contact.info}
-                  </p>
-                )}
-
-                {contact?.subInfo && (
-                  <p className="text-sm text-primary2">
-                    {contact.subInfo}
                   </p>
                 )}
               </motion.div>
@@ -389,8 +384,9 @@ export function ContactPage() {
         </div>
       </section>
 
-      <CTASection />
-      <Footer />
+        <CTASection />
+      </main>
+      <Footer brandName="IClouds AI" />
     </div>
   );
 }
